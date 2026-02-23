@@ -1,0 +1,178 @@
+/* Header Styling */
+header {
+    background-color: #1f2937; /* dark background */
+    padding: 20px;
+}
+body {
+    font-family: "Times New Roman", serif;
+    background-color: #e5e7eb;
+}
+/* Nav Container */
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Title */
+nav h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Menu List - Default (Desktop: Vertical) */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    display: flex;
+ justify-content:center; /* Vertical alignment */
+    align-items: center;   /* Center the items */
+    gap: 42px;
+}
+
+/* List Items */
+nav ul li {
+    width:25vw;
+    text-align: center;
+    list-style:none;
+}
+
+/* Links */
+nav ul li a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    background-color: #374151;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+nav ul li a:hover {
+    background-color: #4b5563;
+}
+/* Remove default link style */
+nav ul li a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    font-weight: 500;
+}
+
+/* Create the red line (hidden initially) */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px; /* distance below text */
+    width: 0;
+    height: 3px;
+    background-color: red;
+    transition: width 0.4s ease; /* smooth animation */
+}
+
+/* Hover effect: line grows from left to right */
+nav ul li a:hover::after {
+    width: 100%;
+}
+/* Responsive: Less than 748px (Horizontal Menu) */
+@media (max-width: 748px) {
+    nav ul {
+        flex-direction:column;      /* Horizontal alignment */
+        flex-wrap: wrap;          /* Wrap if space is small */
+        justify-content: center;  /* Center horizontally */
+        gap: 10px;
+    }
+
+    nav ul li {
+        width: auto; /* Allow items to sit side by side */
+    }
+
+    nav ul li a {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+}
+/* Section Background */
+.blog-section {
+    padding: 60px 20px;
+    background-color: #f9fafb; /* light clean background */
+}
+
+/* Container (like Word document layout) */
+.blog-container {
+    max-width: 900px;   /* readable width */
+    margin: 0 auto;     /* center horizontally */
+    background-color: #ffffff;
+    padding: 40px 50px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading Styling */
+.blog-container h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #111827;
+    border-left: 5px solid #ef4444; /* red accent line */
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    padding: 8px 12px;
+    transition: background-color 1s ease, color 0.4s ease; /* smooth background */
+}
+.blog-container h1::after{
+     content: "";
+    position: absolute;
+    left: 0;
+    width: 0;
+    background-color: red;
+    transition: width 1s ease; /* smooth left to right */
+}
+.blog-container h1:hover {
+    background-color: red;  /* background turns red smoothly */
+    color: white;           /* text becomes visible */
+}
+.blog-container h1:hover::after{
+    width:100%;
+}
+/* Paragraph Styling (Report Style) */
+.blog-container p {
+    font-size: 16px;
+    line-height: 1.8;      /* good readability */
+    color: #374151;
+    margin-bottom: 18px;
+    text-align: justify;   /* looks academic/report style */
+}
+
+/* Spacing between sections */
+.blog-section + .blog-section {
+    margin-top: 30px;
+}
+
+/* Responsive Design for Small Screens */
+@media (max-width: 748px) {
+    .blog-container {
+        padding: 25px 20px;
+    }
+
+    .blog-container h1 {
+        font-size: 24px;
+    }
+
+    .blog-container p {
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: left; /* better for mobile reading */
+    }
+}
+html{
+    scroll-behavior:smooth;
+}
